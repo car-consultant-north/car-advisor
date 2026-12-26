@@ -76,7 +76,7 @@ footer a{color:#dbe5f0;text-decoration:none;margin-inline-start:16px}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas><div id="gl" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none"></div>
 <header><div class="wrap"><nav>
 <div class="logo">איתי אקרמן <span>| ייעוץ רכב</span></div>
 <div class="links"><a href="#why">למה אני</a><a href="#services">שירותים</a><a href="#pricing">מחירים</a><a href="#contact">צור קשר</a></div>
@@ -185,6 +185,98 @@ document.getElementById('lang').addEventListener('click',e=>{
    else if(!ru&&orig.has(el)){el.innerHTML=orig.get(el)}
  });
 });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Real 3D car scene that travels with the scroll - continuity between sections
+(function(){
+ if(!window.THREE) return;
+ const holder=document.getElementById('gl');
+ const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(innerWidth,innerHeight);
+ holder.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ scene.fog=new THREE.Fog(0x0b1220,18,42);
+ const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+ camera.position.set(0,3.2,11);
+ scene.add(new THREE.AmbientLight(0xffffff,.55));
+ const key=new THREE.DirectionalLight(0xffe2b0,1.15); key.position.set(6,10,6); scene.add(key);
+ const rim=new THREE.DirectionalLight(0x7fa6c9,.8); rim.position.set(-8,4,-6); scene.add(rim);
+ // Road stretching into the distance
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(7,80),new THREE.MeshStandardMaterial({color:0x111a2b,roughness:.9}));
+ road.rotation.x=-Math.PI/2; road.position.y=-1.25; scene.add(road);
+ const dashes=[];
+ const dashGeo=new THREE.BoxGeometry(.16,.02,1.4);
+ const dashMat=new THREE.MeshBasicMaterial({color:0xf0c36d});
+ for(let i=0;i<26;i++){const d=new THREE.Mesh(dashGeo,dashMat);d.position.set(0,-1.22,14-i*3);scene.add(d);dashes.push(d)}
+ // Side light posts for depth
+ const postGeo=new THREE.CylinderGeometry(.05,.05,3.4,8);
+ const postMat=new THREE.MeshStandardMaterial({color:0x33455f});
+ const bulbGeo=new THREE.SphereGeometry(.16,12,12);
+ const bulbMat=new THREE.MeshBasicMaterial({color:0xffd98a});
+ const posts=[];
+ for(let i=0;i<14;i++){for(const side of[-4.4,4.4]){const g=new THREE.Group();const post=new THREE.Mesh(postGeo,postMat);post.position.y=.45;const bulb=new THREE.Mesh(bulbGeo,bulbMat);bulb.position.y=2.2;g.add(post,bulb);g.position.set(side,-1.25,12-i*6);scene.add(g);posts.push(g)}}
+ // Stylized 3D car built from primitives
+ function buildCar(bodyColor){
+  const car=new THREE.Group();
+  const paint=new THREE.MeshStandardMaterial({color:bodyColor,metalness:.65,roughness:.28});
+  const glass=new THREE.MeshStandardMaterial({color:0x9fc4e8,metalness:.9,roughness:.12});
+  const dark=new THREE.MeshStandardMaterial({color:0x14181f,roughness:.85});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.1,.55,4.6),paint); body.position.y=.05; car.add(body);
+  const nose=new THREE.Mesh(new THREE.BoxGeometry(1.95,.42,1.1),paint); nose.position.set(0,-.02,2.55); nose.rotation.x=.1; car.add(nose);
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.8,.62,2.2),glass); cabin.position.set(0,.58,-.25); car.add(cabin);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.7,.1,1.9),paint); roof.position.set(0,.93,-.25); car.add(roof);
+  const wheelGeo=new THREE.CylinderGeometry(.42,.42,.3,24);
+  const hubGeo=new THREE.CylinderGeometry(.2,.2,.32,16);
+  const hubMat=new THREE.MeshStandardMaterial({color:0xd9a441,metalness:.8,roughness:.3});
+  car.userData.wheels=[];
+  for(const [x,z] of [[-1.02,1.55],[1.02,1.55],[-1.02,-1.55],[1.02,-1.55]]){
+   const w=new THREE.Group();
+   const tire=new THREE.Mesh(wheelGeo,dark); tire.rotation.z=Math.PI/2;
+   const hub=new THREE.Mesh(hubGeo,hubMat); hub.rotation.z=Math.PI/2;
+   w.add(tire,hub); w.position.set(x,-.42,z); car.add(w); car.userData.wheels.push(w);
+  }
+  const lightMat=new THREE.MeshBasicMaterial({color:0xfff2c4});
+  for(const x of[-.65,.65]){const h=new THREE.Mesh(new THREE.BoxGeometry(.42,.14,.06),lightMat);h.position.set(x,.12,3.08);car.add(h)}
+  const tailMat=new THREE.MeshBasicMaterial({color:0xff4d4d});
+  for(const x of[-.65,.65]){const t=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.06),tailMat);t.position.set(x,.16,-2.32);car.add(t)}
+  return car;
+ }
+ const car=buildCar(0x1d4e79); car.position.set(2.6,-.55,0); scene.add(car);
+ const car2=buildCar(0x8a6a1f); car2.scale.setScalar(.72); car2.position.set(-3.4,-.75,-14); scene.add(car2);
+ const car3=buildCar(0x3c4b5e); car3.scale.setScalar(.55); car3.position.set(3.8,-.85,-24); scene.add(car3);
+ let mx=0,my=0,progress=0,target=0;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;target=max>0?scrollY/max:0}
+ addEventListener('scroll',onScroll,{passive:true}); onScroll();
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+ const clock=new THREE.Clock();
+ (function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  progress+=(target-progress)*.06;
+  // The car drives across the page as you scroll: side to side, turning at each section
+  const lane=Math.sin(progress*Math.PI*4)*2.7;
+  car.position.x=lane;
+  car.position.y=-.55+Math.sin(t*2.2)*.045;
+  car.rotation.y=Math.PI+Math.cos(progress*Math.PI*4)*.85+mx*.25;
+  car.rotation.z=Math.cos(progress*Math.PI*4)*.05;
+  for(const w of car.userData.wheels) w.rotation.x-= .12+progress*.25;
+  // Road dashes and posts stream past for forward motion, faster while scrolling
+  const speed=.05+Math.abs(target-progress)*2.2;
+  for(const d of dashes){d.position.z+=speed;if(d.position.z>16)d.position.z-=78}
+  for(const g of posts){g.position.z+=speed;if(g.position.z>16)g.position.z-=84}
+  car2.position.z+=speed*.55; if(car2.position.z>12)car2.position.z=-30;
+  car3.position.z+=speed*.4; if(car3.position.z>12)car3.position.z=-34;
+  for(const w of car2.userData.wheels) w.rotation.x-=.09;
+  for(const w of car3.userData.wheels) w.rotation.x-=.07;
+  camera.position.x=mx*1.4;
+  camera.position.y=3.2-my*1.1-progress*1.1;
+  camera.lookAt(car.position.x*.55,.2,-2);
+  renderer.render(scene,camera);
+ })();
+})();
 </script>
 </body>
 </html>
