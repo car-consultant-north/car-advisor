@@ -76,7 +76,7 @@ footer a{color:#dbe5f0;text-decoration:none;margin-inline-start:16px}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas><div id="gl" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none"></div>
+<canvas id="scene" aria-hidden="true"></canvas><div id="gl" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;filter:saturate(1.25) contrast(1.12) brightness(1.02)"></div><div aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(2,6,14,.55) 100%),linear-gradient(180deg,rgba(20,40,80,.12),transparent 30%,transparent 72%,rgba(0,0,0,.35));mix-blend-mode:multiply"></div>
 <header><div class="wrap"><nav>
 <div class="logo">איתי אקרמן <span>| ייעוץ רכב</span></div>
 <div class="links"><a href="#why">למה אני</a><a href="#services">שירותים</a><a href="#pricing">מחירים</a><a href="#contact">צור קשר</a></div>
@@ -188,81 +188,143 @@ document.getElementById('lang').addEventListener('click',e=>{
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
+
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// Cinematic scroll flythrough: camera flies through a floating 3D showroom
+// Previous showroom flythrough, rebuilt with the reel's six techniques:
+// 1 procedural instancing, 2 PBR textures, 3 planar reflections,
+// 4 emissive bloom, 5 volumetric light, 6 color grading (CSS filter + vignette)
 (function(){
  if(!window.THREE) return;
  const holder=document.getElementById('gl');
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight);
+ renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.3;
  holder.appendChild(renderer.domElement);
- const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x0b1220,.028);
- const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
- scene.add(new THREE.AmbientLight(0x8899bb,.5));
- const key=new THREE.DirectionalLight(0xffe2b0,1.3); key.position.set(8,14,8); scene.add(key);
- const blue=new THREE.PointLight(0x4f8cff,2.2,60); blue.position.set(-10,6,-20); scene.add(blue);
- const gold=new THREE.PointLight(0xd9a441,2,60); gold.position.set(10,4,-45); scene.add(gold);
- // Reflective floor grid stretching to horizon
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,240),new THREE.MeshStandardMaterial({color:0x0d1626,metalness:.7,roughness:.35}));
- floor.rotation.x=-Math.PI/2; floor.position.set(0,-2.2,-90); scene.add(floor);
- const grid=new THREE.GridHelper(240,120,0xd9a441,0x22344f); grid.position.set(0,-2.18,-90); grid.material.transparent=true; grid.material.opacity=.35; scene.add(grid);
- // Floating glass panels + rings + pillars along the flight path
- const glassMat=new THREE.MeshPhysicalMaterial({color:0x9fc4e8,transparent:true,opacity:.16,metalness:.1,roughness:.05,side:THREE.DoubleSide});
- const edgeMat=new THREE.LineBasicMaterial({color:0xf0c36d,transparent:true,opacity:.8});
- const floaters=[];
- for(let i=0;i<26;i++){
-  const w=3+Math.random()*5,h=2+Math.random()*4;
-  const panel=new THREE.Mesh(new THREE.BoxGeometry(w,h,.08),glassMat);
-  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(panel.geometry),edgeMat);
-  panel.add(edges);
+ const scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x0d1626,.02);
+ const camera=new THREE.PerspectiveCamera(56,innerWidth/innerHeight,.1,240);
+ scene.add(new THREE.AmbientLight(0xaFC4de,.75));
+ const key=new THREE.DirectionalLight(0xffe9c4,1.35); key.position.set(10,18,8); scene.add(key);
+ const fill=new THREE.DirectionalLight(0x7fa6c9,.55); fill.position.set(-12,8,-10); scene.add(fill);
+ // --- 2) Procedural PBR textures: marble floor, brushed panels, scratched paint ---
+ function canvasTex(w,h,draw){const cv=document.createElement('canvas');cv.width=w;cv.height=h;draw(cv.getContext('2d'),w,h);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+ const marbleTex=canvasTex(512,512,(g,w,h)=>{
+  g.fillStyle='#1a2434';g.fillRect(0,0,w,h);
+  for(let i=0;i<70;i++){g.strokeStyle=`rgba(${170+Math.random()*60},${185+Math.random()*40},${205},${.05+Math.random()*.16})`;g.lineWidth=.6+Math.random()*2.2;g.beginPath();let x=Math.random()*w,y=0;g.moveTo(x,y);while(y<h){x+=(Math.random()-.5)*46;y+=22+Math.random()*30;g.lineTo(x,y)}g.stroke()}
+  g.strokeStyle='rgba(217,164,65,.5)';g.lineWidth=3;g.strokeRect(2,2,w-4,h-4);
+  for(let i=0;i<2600;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.06})`;g.fillRect(Math.random()*w,Math.random()*h,1.6,1.6)}
+ });
+ marbleTex.repeat.set(6,30);
+ const panelTex=canvasTex(256,256,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#2b3c55');gr.addColorStop(.5,'#1c2a40');gr.addColorStop(1,'#31465f');
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  for(let i=0;i<240;i++){g.strokeStyle=`rgba(255,255,255,${Math.random()*.09})`;const y=Math.random()*h;g.beginPath();g.moveTo(0,y);g.lineTo(w,y+(Math.random()-.5)*8);g.stroke()}
+  for(let i=0;i<40;i++){g.strokeStyle=`rgba(0,0,0,${.1+Math.random()*.25})`;g.beginPath();const x=Math.random()*w,y=Math.random()*h;g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*70,y+(Math.random()-.5)*14);g.stroke()}
+ });
+ // --- 3) Planar reflection floor: polished marble, near-mirror roughness ---
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(90,260),
+  new THREE.MeshStandardMaterial({map:marbleTex,roughness:.08,metalness:.82,color:0xd6e0ec}));
+ floor.rotation.x=-Math.PI/2; floor.position.set(0,-2.2,-105); scene.add(floor);
+ const glowTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,2,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.35,'rgba(255,255,255,.3)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
+ // --- 1) Procedural instancing: hundreds of floating panels, pillars, light strips ---
+ const dummy=new THREE.Object3D();
+ const panelGeo=new THREE.BoxGeometry(1,1,.09);
+ const panelMat=new THREE.MeshPhysicalMaterial({map:panelTex,transparent:true,opacity:.88,metalness:.55,roughness:.28});
+ const NP=240;
+ const panels=new THREE.InstancedMesh(panelGeo,panelMat,NP);
+ const panelData=[];
+ for(let i=0;i<NP;i++){
   const side=i%2?1:-1;
-  panel.position.set(side*(6+Math.random()*7),Math.random()*6-1,-i*7-Math.random()*4);
-  panel.rotation.y=side*-.5+(Math.random()-.5)*.4;
-  panel.userData={baseY:panel.position.y,phase:Math.random()*6.28,spin:(Math.random()-.5)*.15};
-  scene.add(panel); floaters.push(panel);
+  const d={x:side*(6.5+Math.random()*11),y:Math.random()*8-1.2,z:16-Math.random()*225,
+   w:2.2+Math.random()*4.6,h:1.6+Math.random()*3.8,ry:side*-.5+(Math.random()-.5)*.5,phase:Math.random()*6.28};
+  panelData.push(d);
  }
- const ringMat=new THREE.MeshStandardMaterial({color:0xd9a441,metalness:.9,roughness:.2,emissive:0x664d12});
- for(let i=0;i<7;i++){
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(4.6,.09,16,80),ringMat);
-  ring.position.set(0,1.6,-14-i*24); ring.userData={baseY:1.6,phase:i,spin:.12};
-  scene.add(ring); floaters.push(ring);
+ scene.add(panels);
+ // Gold edge strips on panels via instanced thin boxes (emissive, 4)
+ const stripGeo=new THREE.BoxGeometry(1,.05,.05);
+ const stripMat=new THREE.MeshBasicMaterial({color:0xf0c36d});
+ const strips=new THREE.InstancedMesh(stripGeo,stripMat,NP);
+ scene.add(strips);
+ // Pillars with emissive crowns
+ const pillarGeo=new THREE.CylinderGeometry(.34,.42,11,14);
+ const pillarMat=new THREE.MeshStandardMaterial({map:panelTex,roughness:.4,metalness:.6});
+ const pillars=new THREE.InstancedMesh(pillarGeo,pillarMat,44);
+ let ppi=0;
+ const coneMat=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:.06,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+ for(let i=0;i<22;i++)for(const side of[-8.6,8.6]){
+  const z=10-i*10;
+  dummy.position.set(side,3.3,z); dummy.scale.set(1,1,1); dummy.rotation.set(0,0,0);
+  dummy.updateMatrix(); pillars.setMatrixAt(ppi++,dummy.matrix);
+  const crown=new THREE.Mesh(new THREE.TorusGeometry(.55,.07,10,28),new THREE.MeshBasicMaterial({color:0xf0c36d}));
+  crown.rotation.x=Math.PI/2; crown.position.set(side,7.6,z); scene.add(crown);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xf0c36d,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false}));
+  glow.scale.set(4.2,4.2,1); glow.position.set(side,7.6,z); scene.add(glow);
+  // --- 5) Volumetric light cone falling from each crown ---
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(3,9.6,20,1,true),coneMat);
+  cone.position.set(side,2.8,z); scene.add(cone);
+  // Reflection streak on polished floor
+  const streak=new THREE.Mesh(new THREE.PlaneGeometry(1.2,8),
+   new THREE.MeshBasicMaterial({map:glowTex,color:0xf0c36d,transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false}));
+  streak.rotation.x=-Math.PI/2; streak.position.set(side*.72,-2.14,z+3); scene.add(streak);
  }
- // Particle stars / dust
- const pGeo=new THREE.BufferGeometry(); const N=900; const pos=new Float32Array(N*3);
- for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*70;pos[i*3+1]=Math.random()*18-2;pos[i*3+2]=-Math.random()*190+10}
- pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
- scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xcfe0f5,size:.09,transparent:true,opacity:.8})));
- // Hero car, more sculpted: rounded body via scaled spheres + cabin
+ scene.add(pillars);
+ // Big gold rings along the flight path
+ const ringMat=new THREE.MeshStandardMaterial({color:0xd9a441,metalness:.92,roughness:.18,emissive:0x7a5a16});
+ const rings=[];
+ for(let i=0;i<8;i++){
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(4.8,.1,16,90),ringMat);
+  ring.position.set(0,1.7,-14-i*25); scene.add(ring); rings.push(ring);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xd9a441,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false}));
+  glow.scale.set(12,12,1); glow.position.copy(ring.position); scene.add(glow);
+ }
+ // Dust particles in the light
+ const pN=1000,pPos=new Float32Array(pN*3);
+ for(let i=0;i<pN;i++){pPos[i*3]=(Math.random()-.5)*46;pPos[i*3+1]=Math.random()*13-2;pPos[i*3+2]=-Math.random()*215+14}
+ const pGeo=new THREE.BufferGeometry(); pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+ scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xe8dcc0,size:.075,transparent:true,opacity:.75})));
+ // Cars with clearcoat paint + volumetric headlight beams
  function buildCar(color){
   const car=new THREE.Group();
-  const paint=new THREE.MeshPhysicalMaterial({color,metalness:.75,roughness:.22,clearcoat:.8});
-  const glass=new THREE.MeshPhysicalMaterial({color:0x8fb8dd,metalness:.9,roughness:.08,transparent:true,opacity:.92});
+  const paint=new THREE.MeshPhysicalMaterial({color,metalness:.72,roughness:.2,clearcoat:.95,clearcoatRoughness:.12});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x9fc4e8,metalness:.9,roughness:.07});
   const dark=new THREE.MeshStandardMaterial({color:0x11151c,roughness:.9});
-  const body=new THREE.Mesh(new THREE.SphereGeometry(1,32,20),paint); body.scale.set(1.08,.42,2.45); body.position.y=.1; car.add(body);
-  const cabin=new THREE.Mesh(new THREE.SphereGeometry(1,32,20),glass); cabin.scale.set(.88,.5,1.25); cabin.position.set(0,.52,-.25); car.add(cabin);
-  const spoiler=new THREE.Mesh(new THREE.BoxGeometry(1.9,.07,.42),paint); spoiler.position.set(0,.62,-2.25); car.add(spoiler);
-  for(const x of[-.7,.7]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.08,.34,.08),dark);leg.position.set(x,.42,-2.25);car.add(leg)}
-  const wheelGeo=new THREE.CylinderGeometry(.44,.44,.32,28);
-  const hubGeo=new THREE.CylinderGeometry(.22,.22,.34,18);
+  const body=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),paint); body.scale.set(1.1,.4,2.5); body.position.y=.08; car.add(body);
+  const cabin=new THREE.Mesh(new THREE.SphereGeometry(1,40,24),glass); cabin.scale.set(.86,.48,1.22); cabin.position.set(0,.5,-.28); car.add(cabin);
+  const spoiler=new THREE.Mesh(new THREE.BoxGeometry(1.95,.07,.44),paint); spoiler.position.set(0,.6,-2.3); car.add(spoiler);
+  for(const x of[-.72,.72]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.08,.34,.08),dark);leg.position.set(x,.4,-2.3);car.add(leg)}
+  const wheelGeo=new THREE.CylinderGeometry(.45,.45,.34,30);
+  const hubGeo=new THREE.CylinderGeometry(.22,.22,.36,20);
   const hubMat=new THREE.MeshStandardMaterial({color:0xd9a441,metalness:.9,roughness:.25});
   car.userData.wheels=[];
-  for(const [x,z] of [[-1.02,1.55],[1.02,1.55],[-1.02,-1.55],[1.02,-1.55]]){
+  for(const [x,z] of [[-1.04,1.58],[1.04,1.58],[-1.04,-1.58],[1.04,-1.58]]){
    const w=new THREE.Group();
    const tire=new THREE.Mesh(wheelGeo,dark); tire.rotation.z=Math.PI/2;
    const hub=new THREE.Mesh(hubGeo,hubMat); hub.rotation.z=Math.PI/2;
-   w.add(tire,hub); w.position.set(x,-.34,z); car.add(w); car.userData.wheels.push(w);
+   w.add(tire,hub); w.position.set(x,-.36,z); car.add(w); car.userData.wheels.push(w);
   }
-  const beam=new THREE.SpotLight(0xfff2c4,1.6,26,.5,.5); beam.position.set(0,.25,2.4);
-  beam.target.position.set(0,-.6,14); car.add(beam,beam.target);
-  const tail=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,.06),new THREE.MeshBasicMaterial({color:0xff3b30}));
-  tail.position.set(0,.28,-2.42); car.add(tail);
+  for(const x of[-.66,.66]){
+   const head=new THREE.Mesh(new THREE.BoxGeometry(.44,.13,.06),new THREE.MeshBasicMaterial({color:0xfff6d8}));
+   head.position.set(x,.2,2.46); car.add(head);
+   const beam=new THREE.Mesh(new THREE.ConeGeometry(1.2,11,18,1,true),
+    new THREE.MeshBasicMaterial({color:0xffeec2,transparent:true,opacity:.09,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+   beam.rotation.x=-Math.PI/2-.06; beam.position.set(x,.05,7.8); car.add(beam);
+   const spot=new THREE.SpotLight(0xfff2c4,2.2,34,.42,.55); spot.position.set(x,.3,2.4);
+   spot.target.position.set(x*1.6,-1.4,18); car.add(spot,spot.target);
+  }
+  const tail=new THREE.Mesh(new THREE.BoxGeometry(1.55,.1,.06),new THREE.MeshBasicMaterial({color:0xff3b30}));
+  tail.position.set(0,.26,-2.48); car.add(tail);
+  // Mirrored reflection blob under the car on the polished floor
+  const refl=new THREE.Mesh(new THREE.PlaneGeometry(3.4,7),
+   new THREE.MeshBasicMaterial({map:glowTex,color,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false}));
+  refl.rotation.x=-Math.PI/2; refl.position.y=-.78; car.add(refl);
   return car;
  }
- const hero=buildCar(0x1d4e79); hero.position.set(0,-1.55,-16); hero.rotation.y=.5; scene.add(hero);
- const second=buildCar(0x7a5c14); second.scale.setScalar(.8); second.position.set(-5.5,-1.7,-58); second.rotation.y=-.6; scene.add(second);
- const third=buildCar(0x46586c); third.scale.setScalar(.85); third.position.set(5.5,-1.65,-104); third.rotation.y=.7; scene.add(third);
- const fourth=buildCar(0x14324f); fourth.position.set(0,-1.55,-150); fourth.rotation.y=Math.PI; scene.add(fourth);
+ const hero=buildCar(0x1d4e79); hero.position.set(0,-1.45,-16); hero.rotation.y=.5; scene.add(hero);
+ const second=buildCar(0x8a6a1f); second.scale.setScalar(.85); second.position.set(-4.6,-1.55,-62); second.rotation.y=-.6; scene.add(second);
+ const third=buildCar(0x9fb2c4); third.scale.setScalar(.9); third.position.set(4.6,-1.5,-112); third.rotation.y=.65; scene.add(third);
+ const fourth=buildCar(0x14324f); fourth.position.set(0,-1.45,-164); fourth.rotation.y=Math.PI; scene.add(fourth);
  let mx=0,my=0,target=0,progress=0;
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;target=max>0?scrollY/max:0}
@@ -273,19 +335,27 @@ document.getElementById('lang').addEventListener('click',e=>{
   requestAnimationFrame(animate);
   const t=clock.getElapsedTime();
   progress+=(target-progress)*.045;
-  // Camera flies forward through the showroom as you scroll, banking side to side
-  camera.position.z=8-progress*158;
+  camera.position.z=9-progress*178;
   camera.position.x=Math.sin(progress*Math.PI*5)*2.6+mx*1.2;
-  camera.position.y=2.4+Math.sin(progress*Math.PI*3)*1.1-my*.8;
-  camera.lookAt(Math.sin(progress*Math.PI*5+0.6)*2,0.4,camera.position.z-14);
+  camera.position.y=2.3+Math.sin(progress*Math.PI*3)*1-my*.8;
+  camera.lookAt(Math.sin(progress*Math.PI*5+.6)*2,.2,camera.position.z-15);
   camera.rotation.z+=Math.cos(progress*Math.PI*5)*.045;
-  for(const f of floaters){f.position.y=f.userData.baseY+Math.sin(t*.7+f.userData.phase)*.35;f.rotation.y+=f.userData.spin*.004}
-  hero.rotation.y=.5+Math.sin(t*.35)*.22; hero.position.y=-1.55+Math.sin(t*1.6)*.05;
-  second.rotation.y=-.6+Math.sin(t*.3+2)*.25;
-  third.rotation.y=.7+Math.sin(t*.28+4)*.25;
+  // Floating instanced panels bob and sway
+  for(let i=0;i<NP;i++){
+   const d=panelData[i];
+   dummy.position.set(d.x,d.y+Math.sin(t*.65+d.phase)*.38,d.z);
+   dummy.scale.set(d.w,d.h,1); dummy.rotation.set(0,d.ry+Math.sin(t*.3+d.phase)*.07,0);
+   dummy.updateMatrix(); panels.setMatrixAt(i,dummy.matrix);
+   dummy.position.y+=d.h/2; dummy.scale.set(d.w,1,1); dummy.updateMatrix();
+   strips.setMatrixAt(i,dummy.matrix);
+  }
+  panels.instanceMatrix.needsUpdate=true; strips.instanceMatrix.needsUpdate=true;
+  for(let i=0;i<rings.length;i++) rings[i].rotation.z=t*.14*(i%2?1:-1);
+  hero.rotation.y=.5+Math.sin(t*.35)*.22; hero.position.y=-1.45+Math.sin(t*1.6)*.05;
+  second.rotation.y=-.6+Math.sin(t*.3+2)*.24;
+  third.rotation.y=.65+Math.sin(t*.28+4)*.24;
   fourth.rotation.y=Math.PI+Math.sin(t*.25)*.3;
-  for(const c of[hero,second,third,fourth]) for(const w of c.userData.wheels) w.rotation.x-=.06;
-  blue.position.z=camera.position.z-28; gold.position.z=camera.position.z-55;
+  for(const c of[hero,second,third,fourth]) for(const w of c.userData.wheels) w.rotation.x-=.07;
   renderer.render(scene,camera);
  })();
 })();
