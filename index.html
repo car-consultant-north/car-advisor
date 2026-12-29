@@ -96,7 +96,7 @@ section{padding:6.5rem 0;position:relative}
 .jv-caption{position:relative;color:var(--paper)}
 .jv-caption h3{font-size:1.55rem;margin-bottom:.35rem}
 .jv-caption p{color:#b9c4d6}
-.jv-dots{position:relative;display:flex;gap:.5rem;margin-top:1.4rem}
+.jv-list{display:none;position:relative;list-style:none;margin-top:.8rem;gap:.35rem;color:#e8dfc9;font-weight:600;font-size:.95rem}.jv-list li::before{content:'✓ ';color:var(--gold);font-weight:900}.jv-dots{position:relative;display:flex;gap:.5rem;margin-top:1.4rem}
 .jv-dots i{height:5px;flex:1;border-radius:3px;background:rgba(246,241,231,.22);overflow:hidden;position:relative}
 .jv-dots i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s}
 [dir="ltr"] .jv-dots i::after{transform-origin:left}
@@ -109,7 +109,7 @@ section{padding:6.5rem 0;position:relative}
 .step ul{list-style:none;margin-top:1.1rem;display:grid;gap:.5rem}
 .step li{display:flex;gap:.6rem;font-weight:600}
 .step li::before{content:"✓";color:var(--teal);font-weight:900}
-@media(max-width:900px){.journey-grid{grid-template-columns:1fr;gap:1.5rem}.journey-visual{position:relative;top:auto;min-height:0;padding:1.5rem}.step{min-height:0;padding:2.2rem 0}}
+@media(max-width:900px){.journey-grid{grid-template-columns:1fr;gap:0}.journey-visual{position:sticky;top:78px;z-index:5;min-height:0;padding:1.3rem}.jv-stage{padding:.6rem 0}.jv-icon{width:110px}.jv-list{display:grid}.step{min-height:78vh;padding:2rem 0}.step h3,.step p,.step ul{visibility:hidden}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2rem 1.7rem;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
 .card::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:right;transition:transform .45s}
@@ -241,7 +241,7 @@ footer .big em{font-style:normal;color:var(--gold)}
 <div class="journey-visual" aria-hidden="true">
 <div class="jv-top"><span data-he="המסע שלך" data-ru="Ваш маршрут">המסע שלך</span><span id="jvCount">01 / 04</span></div>
 <div class="jv-stage"><div class="jv-icon" id="jvIcon"></div></div>
-<div class="jv-caption"><h3 id="jvTitle"></h3><p id="jvText"></p>
+<div class="jv-caption"><h3 id="jvTitle"></h3><p id="jvText"></p><ul class="jv-list" id="jvList"></ul>
 <div class="jv-dots" id="jvDots"><i></i><i></i><i></i><i></i></div></div>
 </div>
 <div id="steps">
@@ -449,23 +449,23 @@ var ICONS=[
 ];
 var STAGES={
  he:[
-  {t:'אפיון צרכים',p:'תקציב, שימוש ומשפחה- קודם מבינים מה צריך, אחר כך מחפשים.'},
-  {t:'סינון ובדיקה',p:'היסטוריה, בעלויות ושעבודים- דגלים אדומים עוצרים כאן.'},
-  {t:'משא ומתן וחוזה',p:'השוואת הצעות ובדיקת אותיות קטנות לפני חתימה.'},
-  {t:'עד המפתח',p:'העברת בעלות, מסירה- ומנוי עזרה שוטפת גם אחרי.'}
+  {t:'אפיון- מה באמת מתאים לך',p:'שיחה ראשונה ללא עלות: תקציב, שימוש יומי, משפחה, קילומטראז\' והעדפות. בונים רשימת דגמים שמתאימה לצורך- לא למה שמנסים למכור לך.',l:['תקציב כולל- לא רק מחיר הרכב','חדש, יד שנייה או ליסינג- מה נכון לך']},
+  {t:'סינון ובדיקה- בלי דגלים אדומים',p:'בודקים היסטוריית טיפולים, בעלויות קודמות, שעבודים ועיקולים, ומזהים סימני תאונה או הזנחה לפני שמתאהבים ברכב. בדיקה במכון שאתה בחרת- לא זה שהמוכר הציע.',l:['היסטוריה ובעלויות קודמות','נסיעת מבחן אמיתית ובדיקה מקצועית']},
+  {t:'משא ומתן וחוזה- בלי אותיות קטנות',p:'משווים הצעות, מנהלים משא ומתן על המחיר והתנאים, ובודקים את החוזה והמימון לפני שחותמים. בליסינג- תנאים שבדרך כלל לא מקבלים לבד.',l:['השוואת הצעות ממספר מקורות','בדיקת חוזה, מימון ותוספות']},
+  {t:'עד המפתח- וגם אחריו',p:'ליווי בהעברת הבעלות ובקבלת הרכב, וגם אחרי הקנייה: מנוי חודשי עם תזכורות טסט, טיפול וביטוח, ומישהו לשאול לפני כל הוצאה במוסך.',l:['העברת בעלות מסודרת','מנוי עזרה שוטפת לבעלי רכב']}
  ],
  ru:[
-  {t:'Определение нужд',p:'Бюджет, использование и семья- сначала понимаем, что нужно, потом ищем.'},
-  {t:'Отбор и проверка',p:'История, владельцы и залоги- красные флаги останавливаются здесь.'},
-  {t:'Переговоры и договор',p:'Сравнение предложений и проверка мелкого шрифта до подписания.'},
-  {t:'До ключей',p:'Переоформление, выдача- и подписка помощи после покупки.'}
+  {t:'Определение нужд',p:'Первый разговор бесплатно: бюджет, ежедневное использование, семья, пробег и предпочтения. Составляем список моделей под ваши нужды.',l:['Общий бюджет- не только цена машины','Новая, с пробегом или лизинг']},
+  {t:'Отбор и проверка',p:'Проверяем историю обслуживания, прежних владельцев, залоги и аресты, выявляем следы аварий до покупки.',l:['История и прежние владельцы','Настоящий тест-драйв и проверка']},
+  {t:'Переговоры и договор',p:'Сравниваем предложения, ведём переговоры о цене и условиях, проверяем договор и финансирование до подписания.',l:['Сравнение предложений','Проверка договора и финансирования']},
+  {t:'До ключей- и после',p:'Сопровождение при переоформлении и получении машины, а также подписка помощи после покупки.',l:['Аккуратное переоформление','Подписка помощи владельцам авто']}
  ]
 };
 var stageIdx=0;
 function setStage(i){
  stageIdx=i;
  var icon=document.getElementById('jvIcon'),title=document.getElementById('jvTitle'),
-     text=document.getElementById('jvText'),count=document.getElementById('jvCount'),
+     text=document.getElementById('jvText'),list=document.getElementById('jvList'),count=document.getElementById('jvCount'),
      dots=document.querySelectorAll('#jvDots i');
  if(!icon)return;
  var apply=function(){icon.innerHTML=ICONS[i];title.textContent=STAGES[lang][i].t;text.textContent=STAGES[lang][i].p;count.textContent='0'+(i+1)+' / 04';
