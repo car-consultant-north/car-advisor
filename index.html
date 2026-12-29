@@ -49,8 +49,6 @@ header.scrolled{background:rgba(246,241,231,.9);backdrop-filter:blur(14px);box-s
 .lang-btn:hover{background:var(--ink);color:var(--paper)}
 .nav-cta{padding:.6rem 1.25rem;font-size:.95rem}
 @media(max-width:820px){.nav-links a:not(.nav-cta){display:none}}
-.tabs{display:none}
-@media(max-width:820px){.tabs{display:flex;gap:.5rem;position:fixed;top:66px;inset-inline:0;z-index:149;padding:.45rem .8rem;overflow-x:auto;background:rgba(246,241,231,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:.92rem;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--card)}.tabs a:active{background:var(--gold)}}
 .hero{position:relative;padding:9.5rem 0 4.5rem;overflow:hidden}
 .hero-bg{position:absolute;inset:0;pointer-events:none}
 .hero-bg .sun{position:absolute;top:-18vmax;inset-inline-end:-12vmax;width:52vmax;height:52vmax;border-radius:50%;background:radial-gradient(circle,rgba(232,179,75,.5),rgba(232,179,75,0) 65%)}
@@ -98,7 +96,7 @@ section{padding:6.5rem 0;position:relative}
 .jv-caption{position:relative;color:var(--paper)}
 .jv-caption h3{font-size:1.55rem;margin-bottom:.35rem}
 .jv-caption p{color:#b9c4d6}
-.jv-list{display:none;position:relative;list-style:none;margin-top:.8rem;gap:.35rem;color:#e8dfc9;font-weight:600;font-size:.95rem}.jv-list li::before{content:'✓ ';color:var(--gold);font-weight:900}.jv-hint{display:none;position:relative;margin-top:1rem;color:var(--gold);font-weight:800;animation:jvBob 1.6s ease-in-out infinite}@keyframes jvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}.jv-dots{position:relative;display:flex;gap:.5rem;margin-top:1.4rem}
+.jv-dots{position:relative;display:flex;gap:.5rem;margin-top:1.4rem}
 .jv-dots i{height:5px;flex:1;border-radius:3px;background:rgba(246,241,231,.22);overflow:hidden;position:relative}
 .jv-dots i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s}
 [dir="ltr"] .jv-dots i::after{transform-origin:left}
@@ -111,7 +109,7 @@ section{padding:6.5rem 0;position:relative}
 .step ul{list-style:none;margin-top:1.1rem;display:grid;gap:.5rem}
 .step li{display:flex;gap:.6rem;font-weight:600}
 .step li::before{content:"✓";color:var(--teal);font-weight:900}
-@media(max-width:900px){.journey-grid{grid-template-columns:1fr;gap:0}.journey-visual{position:sticky;top:126px;z-index:5;height:calc(100svh - 142px);min-height:540px;padding:1.4rem}.jv-stage{padding:.4rem 0}.jv-icon{width:150px}.jv-caption h3{font-size:1.85rem}.jv-caption p{font-size:1.05rem;line-height:1.65}.jv-hint{display:block}.jv-list{display:grid;margin-top:1rem;gap:.55rem;font-size:1rem}.step{min-height:92vh;padding:2rem 0;position:relative;overflow:hidden}.step::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 30%,rgba(232,179,75,.28),transparent 55%),radial-gradient(circle at 10% 80%,rgba(20,120,110,.20),transparent 55%)}.step::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:50%;width:4px;background:repeating-linear-gradient(to bottom,var(--gold2) 0 26px,transparent 26px 52px);opacity:.45}.step .num{position:relative;z-index:1;font-size:9rem;opacity:.5;text-align:center}.step h3,.step p,.step ul{visibility:hidden}}
+@media(max-width:900px){.journey-grid{grid-template-columns:1fr}.journey-visual{top:84px;min-height:330px;padding:1.5rem}.step{min-height:0;padding:2.6rem 0}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2rem 1.7rem;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
 .card::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:right;transition:transform .45s}
@@ -190,14 +188,6 @@ footer .big em{font-style:normal;color:var(--gold)}
 <button class="lang-btn" id="langBtn" type="button">RU</button>
 <a class="btn btn-gold nav-cta" href="https://wa.me/972523565301" target="_blank" rel="noopener" data-he="דברו איתי ↗" data-ru="Написать мне ↗">דברו איתי ↗</a>
 </nav></div></header>
-<nav class="tabs" aria-label="לשוניות">
-<a href="#why" data-he="למה ייעוץ" data-ru="Зачем">למה ייעוץ</a>
-<a href="#journey" data-he="איך זה עובד" data-ru="Как это работает">איך זה עובד</a>
-<a href="#services" data-he="שירותים" data-ru="Услуги">שירותים</a>
-<a href="#pricing" data-he="מחירים" data-ru="Цены">מחירים</a>
-<a href="#faq" data-he="שאלות" data-ru="Вопросы">שאלות</a>
-<a href="#start" data-he="מתחילים" data-ru="Начать">מתחילים</a>
-</nav>
 <main id="top">
 <section class="hero">
 <div class="hero-bg" aria-hidden="true"><div class="sun"></div><div class="grid"></div></div>
@@ -251,8 +241,8 @@ footer .big em{font-style:normal;color:var(--gold)}
 <div class="journey-visual" aria-hidden="true">
 <div class="jv-top"><span data-he="המסע שלך" data-ru="Ваш маршрут">המסע שלך</span><span id="jvCount">01 / 04</span></div>
 <div class="jv-stage"><div class="jv-icon" id="jvIcon"></div></div>
-<div class="jv-caption"><h3 id="jvTitle"></h3><p id="jvText"></p><ul class="jv-list" id="jvList"></ul>
-<div class="jv-hint" data-he="גללו למטה ↓" data-ru="Листайте вниз ↓">גללו למטה ↓</div><div class="jv-dots" id="jvDots"><i></i><i></i><i></i><i></i></div></div>
+<div class="jv-caption"><h3 id="jvTitle"></h3><p id="jvText"></p>
+<div class="jv-dots" id="jvDots"><i></i><i></i><i></i><i></i></div></div>
 </div>
 <div id="steps">
 <article class="step" data-step="0">
@@ -283,7 +273,7 @@ footer .big em{font-style:normal;color:var(--gold)}
 </div></div></section>
 
 <!-- SERVICES -->
-<section id="services" style="padding-top:2rem"><div class="wrap">
+<section style="padding-top:2rem"><div class="wrap">
 <div class="sec-head reveal">
 <span class="eyebrow" data-he="השירותים שלי" data-ru="Мои услуги">השירותים שלי</span>
 <h2 data-he="ליווי מקצה לקצה, בכל דרך שתבחר לקנות" data-ru="Сопровождение от начала до конца, как бы вы ни покупали">ליווי מקצה לקצה, בכל דרך שתבחר לקנות</h2>
@@ -327,14 +317,14 @@ footer .big em{font-style:normal;color:var(--gold)}
 <div class="price-grid">
 <article class="price reveal">
 <h3 data-he="ייעוץ נקודתי" data-ru="Точечная консультация">ייעוץ נקודתי</h3>
-<div class="amount">350 ₪</div>
+<div class="amount">349 ₪</div>
 <p data-he="שאלה ספציפית לפני החלטה" data-ru="Конкретный вопрос перед решением">שאלה ספציפית לפני החלטה</p>
 <ul><li data-he="בחירת דגם או תקציב" data-ru="Выбор модели или бюджета">בחירת דגם או תקציב</li><li data-he="בדיקת מודעה או הצעת מחיר" data-ru="Проверка объявления или предложения">בדיקת מודעה או הצעת מחיר</li><li data-he="שיחה בטלפון או בוואטסאפ" data-ru="Разговор по телефону или в WhatsApp">שיחה בטלפון או בוואטסאפ</li></ul>
 <a class="btn btn-ghost" href="https://wa.me/972523565301" target="_blank" rel="noopener" data-he="לשאול שאלה" data-ru="Задать вопрос">לשאול שאלה</a>
 </article>
 <article class="price reveal">
 <h3 data-he="בדיקת רכב ספציפי" data-ru="Проверка конкретного авто">בדיקת רכב ספציפי</h3>
-<div class="amount">750 ₪</div>
+<div class="amount">749 ₪</div>
 <p data-he="מצאת רכב? בודקים לפני שסוגרים" data-ru="Нашли машину? Проверяем до сделки">מצאת רכב? בודקים לפני שסוגרים</p>
 <ul><li data-he="היסטוריה, בעלויות ושעבודים" data-ru="История, владельцы и залоги">היסטוריה, בעלויות ושעבודים</li><li data-he="בדיקה מקצועית ונסיעת מבחן" data-ru="Профессиональная проверка и тест-драйв">בדיקה מקצועית ונסיעת מבחן</li><li data-he="חוות דעת ברורה- לקנות או לברוח" data-ru="Чёткий вывод- покупать или уходить">חוות דעת ברורה- לקנות או לברוח</li></ul>
 <a class="btn btn-ghost" href="https://wa.me/972523565301" target="_blank" rel="noopener" data-he="לבדוק רכב" data-ru="Проверить машину">לבדוק רכב</a>
@@ -342,16 +332,16 @@ footer .big em{font-style:normal;color:var(--gold)}
 <article class="price featured reveal">
 <span class="tag" data-he="הכי מקיף" data-ru="Самый полный">הכי מקיף</span>
 <h3 data-he="ליווי מלא עד המפתח" data-ru="Полное сопровождение до ключей">ליווי מלא עד המפתח</h3>
-<div class="amount">2,500 ₪</div>
+<div class="amount">2,499 ₪</div>
 <p data-he="מהשאלה הראשונה ועד שהרכב אצלך" data-ru="От первого вопроса до машины у вас">מהשאלה הראשונה ועד שהרכב אצלך</p>
 <ul><li data-he="אפיון צרכים ורשימת דגמים" data-ru="Определение нужд и список моделей">אפיון צרכים ורשימת דגמים</li><li data-he="סינון, בדיקות והשוואת הצעות" data-ru="Отбор, проверки и сравнение предложений">סינון, בדיקות והשוואת הצעות</li><li data-he="משא ומתן ובדיקת חוזה" data-ru="Переговоры и проверка договора">משא ומתן ובדיקת חוזה</li><li data-he="ליווי בהעברת בעלות ומסירה" data-ru="Сопровождение переоформления и выдачи">ליווי בהעברת בעלות ומסירה</li></ul>
 <a class="btn btn-gold" href="#start" data-he="מתחילים בשיחה חינם" data-ru="Начнём с бесплатного разговора">מתחילים בשיחה חינם</a>
 </article>
 <article class="price reveal">
 <h3 data-he="מנוי חודשי" data-ru="Ежемесячная подписка">מנוי חודשי</h3>
-<div class="amount">49–99 ₪ <small data-he="לחודש" data-ru="в месяц">לחודש</small></div>
+<div class="amount">49–79 ₪ <small data-he="לחודש" data-ru="в месяц">לחודש</small></div>
 <p data-he="עזרה שוטפת למי שכבר יש רכב" data-ru="Постоянная помощь тем, у кого уже есть машина">עזרה שוטפת למי שכבר יש רכב</p>
-<ul><li data-he="בסיסי 49 ₪- תזכורות ושאלות וואטסאפ" data-ru="Базовая 49 ₪- напоминания и вопросы в WhatsApp">בסיסי 49 ₪- תזכורות ושאלות וואטסאפ</li><li data-he="מורחב 99 ₪- כולל בדיקה שנתית לפני טסט" data-ru="Расширенная 99 ₪- включая ежегодную проверку перед тестом">מורחב 99 ₪- כולל בדיקה שנתית לפני טסט</li><li data-he="עזרה במכירה כשתרצה להחליף" data-ru="Помощь при продаже, когда захотите сменить">עזרה במכירה כשתרצה להחליף</li></ul>
+<ul><li data-he="בסיסי 49 ₪- תזכורות ושאלות וואטסאפ" data-ru="Базовая 49 ₪- напоминания и вопросы в WhatsApp">בסיסי 49 ₪- תזכורות ושאלות וואטסאפ</li><li data-he="מורחב 79 ₪ (במקום 99)- מבצע לחודשיים הקרובים, כולל בדיקה שנתית לפני טסט" data-ru="Расширенная 79 ₪ (вместо 99)- акция на ближайшие два месяца, включая ежегодную проверку перед тестом">מורחב 79 ₪ (במקום 99)- מבצע לחודשיים הקרובים, כולל בדיקה שנתית לפני טסט</li><li data-he="עזרה במכירה כשתרצה להחליף" data-ru="Помощь при продаже, когда захотите сменить">עזרה במכירה כשתרצה להחליף</li></ul>
 <a class="btn btn-ghost" href="https://wa.me/972523565301" target="_blank" rel="noopener" data-he="להצטרף למנוי" data-ru="Оформить подписку">להצטרף למנוי</a>
 </article>
 </div>
@@ -372,9 +362,9 @@ footer .big em{font-style:normal;color:var(--gold)}
 <details class="reveal"><summary><span data-he="האם אתה מקבל עמלה מסוחרים?" data-ru="Получаете ли вы комиссию от продавцов?">האם אתה מקבל עמלה מסוחרים?</span><span class="plus">+</span></summary>
 <p class="a" data-he="לא. התשלום הוא ממך בלבד, ולכן הנאמנות שלי היא אליך בלבד- לא לסוחר ולא לחברת הליסינג. המחיר קבוע ולא תלוי במחיר הרכב." data-ru="Нет. Оплата только от вас, поэтому моя лояльность- только вам, а не продавцу или лизинговой компании. Цена фиксированная и не зависит от цены машины.">לא. התשלום הוא ממך בלבד, ולכן הנאמנות שלי היא אליך בלבד- לא לסוחר ולא לחברת הליסינג. המחיר קבוע ולא תלוי במחיר הרכב.</p></details>
 <details class="reveal"><summary><span data-he="מה כולל ליווי מלא?" data-ru="Что включает полное сопровождение?">מה כולל ליווי מלא?</span><span class="plus">+</span></summary>
-<p class="a" data-he="אפיון צרכים, סינון ובדיקת רכבים, השוואת הצעות, ניהול משא ומתן, בדיקת חוזה וליווי בהעברת הבעלות- מהשאלה הראשונה עד המפתח, ב-2,500 ₪ קבוע." data-ru="Определение нужд, отбор и проверка машин, сравнение предложений, переговоры, проверка договора и сопровождение переоформления- от первого вопроса до ключей, за фиксированные 2,500 ₪.">אפיון צרכים, סינון ובדיקת רכבים, השוואת הצעות, ניהול משא ומתן, בדיקת חוזה וליווי בהעברת הבעלות- מהשאלה הראשונה עד המפתח, ב-2,500 ₪ קבוע.</p></details>
+<p class="a" data-he="אפיון צרכים, סינון ובדיקת רכבים, השוואת הצעות, ניהול משא ומתן, בדיקת חוזה וליווי בהעברת הבעלות- מהשאלה הראשונה עד המפתח, ב-2,499 ₪ קבוע." data-ru="Определение нужд, отбор и проверка машин, сравнение предложений, переговоры, проверка договора и сопровождение переоформления- от первого вопроса до ключей, за фиксированные 2,499 ₪.">אפיון צרכים, סינון ובדיקת רכבים, השוואת הצעות, ניהול משא ומתן, בדיקת חוזה וליווי בהעברת הבעלות- מהשאלה הראשונה עד המפתח, ב-2,499 ₪ קבוע.</p></details>
 <details class="reveal"><summary><span data-he="כבר יש לי רכב. מה המנוי נותן לי?" data-ru="У меня уже есть машина. Что даёт подписка?">כבר יש לי רכב. מה המנוי נותן לי?</span><span class="plus">+</span></summary>
-<p class="a" data-he="תזכורות טסט, טיפול וביטוח שלא תפספס, ושאלות בוואטסאפ לפני כל הוצאה במוסך- ב-49 ₪ לחודש. במסלול המורחב, 99 ₪, גם בדיקה שנתית לפני טסט ועזרה במכירה כשתרצה להחליף." data-ru="Напоминания о тесте, обслуживании и страховке, которые вы не пропустите, и вопросы в WhatsApp перед расходами в сервисе- за 49 ₪ в месяц. В расширенном тарифе за 99 ₪- также ежегодная проверка перед тестом и помощь при продаже.">תזכורות טסט, טיפול וביטוח שלא תפספס, ושאלות בוואטסאפ לפני כל הוצאה במוסך- ב-49 ₪ לחודש. במסלול המורחב, 99 ₪, גם בדיקה שנתית לפני טסט ועזרה במכירה כשתרצה להחליף.</p></details>
+<p class="a" data-he="תזכורות טסט, טיפול וביטוח שלא תפספס, ושאלות בוואטסאפ לפני כל הוצאה במוסך- ב-49 ₪ לחודש. במסלול המורחב, 79 ₪ (במקום 99, מבצע לחודשיים הקרובים), גם בדיקה שנתית לפני טסט ועזרה במכירה כשתרצה להחליף." data-ru="Напоминания о тесте, обслуживании и страховке, которые вы не пропустите, и вопросы в WhatsApp перед расходами в сервисе- за 49 ₪ в месяц. В расширенном тарифе за 79 ₪ (вместо 99, акция на ближайшие два месяца)- также ежегодная проверка перед тестом и помощь при продаже.">תזכורות טסט, טיפול וביטוח שלא תפספס, ושאלות בוואטסאפ לפני כל הוצאה במוסך- ב-49 ₪ לחודש. במסלול המורחב, 79 ₪ (במקום 99, מבצע לחודשיים הקרובים), גם בדיקה שנתית לפני טסט ועזרה במכירה כשתרצה להחליף.</p></details>
 <details class="reveal"><summary><span data-he="אתה עובד רק בצפון?" data-ru="Вы работаете только на севере?">אתה עובד רק בצפון?</span><span class="plus">+</span></summary>
 <p class="a" data-he="הליווי הפיזי הוא באזור הצפון, והייעוץ מרחוק זמין לכל הארץ- בעברית וברוסית, בטלפון ובוואטסאפ." data-ru="Личное сопровождение- на севере страны, а онлайн-консультации доступны по всей стране- на иврите и русском, по телефону и в WhatsApp.">הליווי הפיזי הוא באזור הצפון, והייעוץ מרחוק זמין לכל הארץ- בעברית וברוסית, בטלפון ובוואטסאפ.</p></details>
 <details class="reveal"><summary><span data-he="איך מתחילים?" data-ru="Как начать?">איך מתחילים?</span><span class="plus">+</span></summary>
@@ -444,8 +434,8 @@ if(motion)document.documentElement.classList.add('js-motion');
 
 /* ---------- i18n ---------- */
 var QUOTE={
- he:'הרכב זו הקנייה השנייה הכי גדולה בחיים של בן אדם. לדירה לוקחים עורך דין, שמאי ויועץ משכנתאות- אבל לרכב, שיכול לעלות כמו חצי דירה, רוב האנשים הולכים לבד, מול מוכר שזו העבודה שלו כל יום.',
- ru:'Машина- это вторая по величине покупка в жизни человека. Для квартиры берут адвоката, оценщика и ипотечного консультанта- а за машиной, которая может стоить как пол-квартиры, большинство идёт в одиночку, к продавцу, для которого это ежедневная работа.'
+ he:'הרכב זו הקנייה <span class="gold">השנייה הכי גדולה</span> בחיים של בן אדם. לדירה לוקחים עורך דין, שמאי ויועץ משכנתאות- אבל לרכב, שיכול לעלות כמו חצי דירה, רוב האנשים הולכים לבד, מול מוכר שזו העבודה שלו כל יום.',
+ ru:'Машина- это <span class="gold">вторая по величине покупка</span> в жизни человека. Для квартиры берут адвоката, оценщика и ипотечного консультанта- а за машиной, которая может стоить как пол-квартиры, большинство идёт в одиночку, к продавцу, для которого это ежедневная работа.'
 };
 var MARQUEE={
  he:['רכב חדש','יד שנייה','ליסינג','בדיקת היסטוריה','משא ומתן','מנוי חודשי','שיחה ראשונה ללא עלות','עברית ורוסית'],
@@ -459,26 +449,26 @@ var ICONS=[
 ];
 var STAGES={
  he:[
-  {t:'אפיון- מה באמת מתאים לך',p:'שיחה ראשונה ללא עלות: תקציב, שימוש יומי, משפחה, קילומטראז\' והעדפות. בונים רשימת דגמים שמתאימה לצורך- לא למה שמנסים למכור לך.',l:['תקציב כולל- לא רק מחיר הרכב','חדש, יד שנייה או ליסינג- מה נכון לך']},
-  {t:'סינון ובדיקה- בלי דגלים אדומים',p:'בודקים היסטוריית טיפולים, בעלויות קודמות, שעבודים ועיקולים, ומזהים סימני תאונה או הזנחה לפני שמתאהבים ברכב. בדיקה במכון שאתה בחרת- לא זה שהמוכר הציע.',l:['היסטוריה ובעלויות קודמות','נסיעת מבחן אמיתית ובדיקה מקצועית']},
-  {t:'משא ומתן וחוזה- בלי אותיות קטנות',p:'משווים הצעות, מנהלים משא ומתן על המחיר והתנאים, ובודקים את החוזה והמימון לפני שחותמים. בליסינג- תנאים שבדרך כלל לא מקבלים לבד.',l:['השוואת הצעות ממספר מקורות','בדיקת חוזה, מימון ותוספות']},
-  {t:'עד המפתח- וגם אחריו',p:'ליווי בהעברת הבעלות ובקבלת הרכב, וגם אחרי הקנייה: מנוי חודשי עם תזכורות טסט, טיפול וביטוח, ומישהו לשאול לפני כל הוצאה במוסך.',l:['העברת בעלות מסודרת','מנוי עזרה שוטפת לבעלי רכב']}
+  {t:'אפיון צרכים',p:'תקציב, שימוש ומשפחה- קודם מבינים מה צריך, אחר כך מחפשים.'},
+  {t:'סינון ובדיקה',p:'היסטוריה, בעלויות ושעבודים- דגלים אדומים עוצרים כאן.'},
+  {t:'משא ומתן וחוזה',p:'השוואת הצעות ובדיקת אותיות קטנות לפני חתימה.'},
+  {t:'עד המפתח',p:'העברת בעלות, מסירה- ומנוי עזרה שוטפת גם אחרי.'}
  ],
  ru:[
-  {t:'Определение нужд',p:'Первый разговор бесплатно: бюджет, ежедневное использование, семья, пробег и предпочтения. Составляем список моделей под ваши нужды.',l:['Общий бюджет- не только цена машины','Новая, с пробегом или лизинг']},
-  {t:'Отбор и проверка',p:'Проверяем историю обслуживания, прежних владельцев, залоги и аресты, выявляем следы аварий до покупки.',l:['История и прежние владельцы','Настоящий тест-драйв и проверка']},
-  {t:'Переговоры и договор',p:'Сравниваем предложения, ведём переговоры о цене и условиях, проверяем договор и финансирование до подписания.',l:['Сравнение предложений','Проверка договора и финансирования']},
-  {t:'До ключей- и после',p:'Сопровождение при переоформлении и получении машины, а также подписка помощи после покупки.',l:['Аккуратное переоформление','Подписка помощи владельцам авто']}
+  {t:'Определение нужд',p:'Бюджет, использование и семья- сначала понимаем, что нужно, потом ищем.'},
+  {t:'Отбор и проверка',p:'История, владельцы и залоги- красные флаги останавливаются здесь.'},
+  {t:'Переговоры и договор',p:'Сравнение предложений и проверка мелкого шрифта до подписания.'},
+  {t:'До ключей',p:'Переоформление, выдача- и подписка помощи после покупки.'}
  ]
 };
 var stageIdx=0;
 function setStage(i){
  stageIdx=i;
  var icon=document.getElementById('jvIcon'),title=document.getElementById('jvTitle'),
-     text=document.getElementById('jvText'),list=document.getElementById('jvList'),count=document.getElementById('jvCount'),
+     text=document.getElementById('jvText'),count=document.getElementById('jvCount'),
      dots=document.querySelectorAll('#jvDots i');
  if(!icon)return;
- var apply=function(){icon.innerHTML=ICONS[i];title.textContent=STAGES[lang][i].t;text.textContent=STAGES[lang][i].p;if(list)list.innerHTML=STAGES[lang][i].l.map(function(x){return '<li>'+x+'</li>';}).join('');count.textContent='0'+(i+1)+' / 04';
+ var apply=function(){icon.innerHTML=ICONS[i];title.textContent=STAGES[lang][i].t;text.textContent=STAGES[lang][i].p;count.textContent='0'+(i+1)+' / 04';
   dots.forEach(function(d,j){d.classList.toggle('on',j<=i);});};
  if(motion&&icon.innerHTML){gsap.to([icon,title,text],{opacity:0,y:14,duration:.22,ease:'power2.in',onComplete:function(){apply();gsap.fromTo([icon,title,text],{opacity:0,y:-14},{opacity:1,y:0,duration:.45,stagger:.06,ease:'power3.out'});}});}
  else apply();
@@ -599,8 +589,7 @@ ScrollTrigger.create({
 document.querySelectorAll('.step').forEach(function(step){
  ScrollTrigger.create({
   trigger:step,start:'top 55%',end:'bottom 55%',
-  onToggle:function(self){if(self.isActive)setStage(+step.dataset.step);},
-  onUpdate:function(self){if(self.isActive&&window.innerWidth<=900){var c=document.querySelector('.jv-caption');if(c)c.style.transform='translateY('+((1-self.progress)*46)+'px)';}}
+  onToggle:function(self){if(self.isActive)setStage(+step.dataset.step);}
  });
  gsap.from(step.querySelector('.num'),{x:60,opacity:0,duration:.9,ease:'power3.out',
   scrollTrigger:{trigger:step,start:'top 80%',once:true}});
