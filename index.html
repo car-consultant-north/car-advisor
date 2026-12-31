@@ -173,6 +173,13 @@ footer .big em{font-style:normal;color:var(--gold)}
 .wa-float:hover{transform:translateY(-3px) scale(1.03)}
 .js-motion .reveal{opacity:0;transform:translateY(44px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1!important;transform:none!important}.big-quote .w{opacity:1!important}}
+
+.audience{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.6rem 0}
+.audience a{display:block;padding:20px;border-radius:18px;text-decoration:none;background:#0a1628;color:#f5f0e6;border:2px solid #e8b34b}
+.audience a.biz{background:#e8b34b;color:#0a1628}
+.audience b{font-size:1.5rem;display:block;margin-bottom:6px}
+.audience span{font-size:.98rem;line-height:1.5;display:block}
+@media(max-width:640px){.audience{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -198,6 +205,10 @@ footer .big em{font-style:normal;color:var(--gold)}
 <div class="hero-ctas">
 <a class="btn btn-gold" href="#start" data-he="שיחה ראשונה ללא עלות ↗" data-ru="Первый разговор бесплатно ↗">שיחה ראשונה ללא עלות ↗</a>
 <a class="btn btn-ghost" href="#pricing" data-he="לראות מחירים" data-ru="Посмотреть цены">לראות מחירים</a>
+</div>
+<div class="audience">
+<a href="#pricing"><b data-he="לפרטיים" data-ru="Частным клиентам">לפרטיים</b><span data-he="קניית רכב חדש, יד שנייה וליסינג- ליווי מהשאלה הראשונה עד המפתח, בלי ניגוד עניינים." data-ru="Покупка нового авто, авто с пробегом и лизинг- сопровождение от первого вопроса до ключей, без конфликта интересов.">קניית רכב חדש, יד שנייה וליסינג- ליווי מהשאלה הראשונה עד המפתח, בלי ניגוד עניינים.</span></a>
+<a class="biz" href="#pricing"><b data-he="לעסקים וצי רכב" data-ru="Бизнесу и автопаркам">לעסקים וצי רכב</b><span data-he="מעקב וניהול צי, שיפור הסכמים וחיסכון בהוצאות- בלי להוסיף תקן בחברה." data-ru="Контроль и управление автопарком, улучшение договоров и экономия расходов- без новой штатной единицы.">מעקב וניהול צי, שיפור הסכמים וחיסכון בהוצאות- בלי להוסיף תקן בחברה.</span></a>
 </div>
 <div class="hero-badges">
 <span class="badge"><span class="dot"></span><span data-he="אזור הצפון" data-ru="Север страны">אזור הצפון</span></span>
