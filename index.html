@@ -509,7 +509,7 @@ function buildMarquee(){
 }
 function buildQuote(){
  var q=document.getElementById('bigQuote');if(!q)return;
- q.innerHTML=QUOTE[lang].replace(/<span class="gold">([^<]+)<\/span>/g,function(m,g){return g.split(' ').map(function(w){return '<span class="w gold">'+w+'</span>';}).join(' ');}).split(' ').map(function(w){return w.indexOf('<span')===0?w:'<span class="w">'+w+'</span>';}).join(' ');
+ var gold=false;q.innerHTML=QUOTE[lang].replace(/<span class="gold">/g,' @@G@@ ').replace(/<\/span>/g,' @@/G@@ ').split(/\s+/).filter(Boolean).map(function(w){if(w==='@@G@@'){gold=true;return '';}if(w==='@@/G@@'){gold=false;return '';}return '<span class="w'+(gold?' gold':'')+'">'+w+'</span>';}).filter(Boolean).join(' ');
 }
 function applyLang(next){
  lang=next;
